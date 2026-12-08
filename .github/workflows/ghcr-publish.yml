@@ -12,6 +12,8 @@ env:
 
 jobs:
   build:
+    # Only publish releases that target main; the release form defaults to develop after the flip.
+    if: github.event.release.target_commitish == 'main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
